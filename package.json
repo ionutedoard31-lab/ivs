@@ -1,0 +1,17 @@
+{
+  "name": "mariadb-poster-studio",
+  "version": "1.0.0",
+  "description": "Aplicatie web pentru afisare date MariaDB si generare afise printabile A3/A4/A5",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node src/server.js",
+    "check": "node --check src/server.js && node --check src/db.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}
