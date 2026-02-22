@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afis <%= size %> - <%= product.name %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="poster-page <%= size.toLowerCase() %>">
+    <div class="print-toolbar no-print">
+      <button onclick="window.print()">Printeaza</button>
+      <a href="/">Inapoi</a>
+      <p>Imprimanta recomandata in sablon: <strong><%= template.printer_name || 'nesetata' %></strong></p>
+    </div>
+
+    <article class="poster" style="--accent-color: <%= template.accent_color %>">
+      <header>
+        <h1><%= template.title %></h1>
+        <% if (template.subtitle) { %>
+          <h2><%= template.subtitle %></h2>
+        <% } %>
+      </header>
+
+      <section>
+        <h3><%= product.name %></h3>
+        <p><%= product.description %></p>
+      </section>
+
+      <% if (template.show_price) { %>
+        <p class="price"><%= Number(product.price).toFixed(2) %> RON</p>
+      <% } %>
+
+      <footer>
+        <small>Format: <%= size %> | Generat la <%= new Date().toLocaleString('ro-RO') %></small>
+      </footer>
+    </article>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poster Studio - MariaDB</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Poster Studio</h1>
+      <p class="lead">Aplicatie web pentru vizualizarea datelor din MariaDB si generare afise A3/A4/A5.</p>
+
+      <% if (message) { %>
+        <div class="message"><%= message %></div>
+      <% } %>
+
+      <section class="card">
+        <h2>1) Salveaza un sablon nou</h2>
+        <form action="/templates" method="post" class="grid-form">
+          <label>Nume sablon
+            <input name="template_name" required placeholder="ex: Oferta Primavara" />
+          </label>
+
+          <label>Titlu afis
+            <input name="title" required placeholder="Reduceri speciale" />
+          </label>
+
+          <label>Subtitlu
+            <input name="subtitle" placeholder="Valabil pana la finalul lunii" />
+          </label>
+
+          <label>Culoare accent
+            <input type="color" name="accent_color" value="#1e40af" />
+          </label>
+
+          <label>Imprimanta preferata
+            <input name="printer_name" placeholder="ex: HP LaserJet etaj 2" />
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" name="show_price" checked /> Afiseaza pretul pe afis
+          </label>
+
+          <button type="submit">Salveaza sablon</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>2) Date din tabelul products</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nume</th>
+              <th>Descriere</th>
+              <th>Pret</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach((product) => { %>
+              <tr>
+                <td><%= product.id %></td>
+                <td><%= product.name %></td>
+                <td><%= product.description %></td>
+                <td><%= Number(product.price).toFixed(2) %> RON</td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>3) Genereaza afis pentru print</h2>
+        <% if (!templates.length) { %>
+          <p>Nu exista sabloane inca. Creeaza unul mai sus.</p>
+        <% } %>
+
+        <% templates.forEach((template) => { %>
+          <div class="template-block">
+            <h3><%= template.template_name %></h3>
+            <p>Titlu: <strong><%= template.title %></strong> | Imprimanta: <%= template.printer_name || '-' %></p>
+            <div class="links">
+              <% products.forEach((product) => { %>
+                <a href="/poster/<%= template.id %>/<%= product.id %>/A3" target="_blank">A3 - <%= product.name %></a>
+                <a href="/poster/<%= template.id %>/<%= product.id %>/A4" target="_blank">A4 - <%= product.name %></a>
+                <a href="/poster/<%= template.id %>/<%= product.id %>/A5" target="_blank">A5 - <%= product.name %></a>
+              <% }); %>
+            </div>
+          </div>
+        <% }); %>
+      </section>
+    </main>
+  </body>
+</html>
